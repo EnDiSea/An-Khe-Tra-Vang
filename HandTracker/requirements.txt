@@ -1,0 +1,10 @@
+# MediaPipe 0.10.21 supplies the legacy Hands API and depends on OpenCV contrib.
+# The contrib wheel includes all of opencv-python; installing both conflicts.
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+numpy>=1.26,<2
+# Newer JAX versions require NumPy 2, which the legacy tracker does not support.
+jax==0.7.1; python_version >= '3.11'
+jaxlib==0.7.1; python_version >= '3.11'
+jax==0.4.38; python_version == '3.10'
+jaxlib==0.4.38; python_version == '3.10'

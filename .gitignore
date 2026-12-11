@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+Build/
+UnityProject/Library/
+UnityProject/Logs/
+UnityProject/Temp/
+UnityProject/UserSettings/
+UnityProject/obj/
+UnityProject/*.log
+UnityProject/*.csproj
+UnityProject/*.sln
