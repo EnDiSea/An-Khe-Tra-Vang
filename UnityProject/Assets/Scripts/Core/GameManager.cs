@@ -26,6 +26,7 @@ namespace AnKhe
         private float retryAt;
         private int transitionFrame;
         private Vector3 cameraHome;
+        private GameAudio gameAudio;
 
         public GameState State { get; private set; }
         public ControlMode Mode { get; private set; }
@@ -40,6 +41,7 @@ namespace AnKhe
             Application.runInBackground = true;
             Time.fixedDeltaTime = 1f / 60f;
             cameraHome = view.transform.position;
+            gameAudio = GetComponent<GameAudio>();
         }
 
         private void Start()
@@ -71,6 +73,7 @@ namespace AnKhe
             gameOver.gameObject.SetActive(false);
             hud.gameObject.SetActive(true);
             hud.Begin(mode);
+            gameAudio?.SetMix(State);
             hand.SetListening(mode == ControlMode.WebcamHand);
             EventSystem.current.SetSelectedGameObject(null);
         }
@@ -90,6 +93,7 @@ namespace AnKhe
             gameOver.gameObject.SetActive(false);
             startMenu.gameObject.SetActive(true);
             startMenu.Show(score.Best);
+            gameAudio?.SetMix(State);
         }
 
         public void TogglePause()
@@ -99,6 +103,7 @@ namespace AnKhe
             transitionFrame = Time.frameCount;
             Time.timeScale = paused ? 0f : 1f;
             hud.ShowPause(paused);
+            gameAudio?.SetMix(State, paused);
         }
 
         private void Update()
@@ -143,6 +148,7 @@ namespace AnKhe
                 hud.Launch();
             }
             bird.Flap();
+            gameAudio?.PlayFlap();
         }
 
         private void OnHandFlap()
@@ -160,6 +166,7 @@ namespace AnKhe
             hud.ShowScore(score.Score);
             sparkles.transform.position = position;
             sparkles.Emit(9);
+            gameAudio?.PlayPickup(gold);
             return true;
         }
 
@@ -169,6 +176,8 @@ namespace AnKhe
             State = GameState.GameOver;
             retryAt = Time.unscaledTime + 0.35f;
             shake = 0.2f;
+            gameAudio?.SetMix(State);
+            gameAudio?.PlayImpact();
             bird.Fall();
             hud.gameObject.SetActive(false);
             bool record = score.SaveRecord();

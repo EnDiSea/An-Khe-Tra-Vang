@@ -41,6 +41,7 @@ namespace AnKhe.Editor
             var game = new GameObject("Game").AddComponent<GameManager>();
             game.score = game.gameObject.AddComponent<ScoreManager>();
             game.view = MakeCamera();
+            ConfigureAudio(game);
             game.landscape = MakeLandscape(game.view);
             game.bird = ((GameObject)PrefabUtility.InstantiatePrefab(BuildBird().gameObject)).GetComponent<BirdController>();
             game.bird.gameObject.SetActive(false);

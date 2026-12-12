@@ -75,6 +75,11 @@ namespace AnKhe.Editor
                     if (game == null || !game.startMenu.gameObject.activeSelf) return;
                     Require(Application.targetFrameRate == 60 && QualitySettings.vSyncCount == 0, "Frame cap");
                     Require(game.obstacles.transform.childCount == 6, "Six preallocated obstacle pairs");
+                    var audio = game.GetComponent<GameAudio>();
+                    Require(audio != null && audio.music != null && audio.music.clip != null && audio.music.loop
+                        && audio.music.playOnAwake, "Looping background music is configured");
+                    Require(audio.effects != null && audio.wingFlap != null && audio.starfruit != null
+                        && audio.gold != null && audio.impact != null, "Gameplay audio clips are configured");
                     previousRecord = game.score.Best;
                     hadRecord = PlayerPrefs.HasKey("HighScore");
                     restoreRecord = true;
